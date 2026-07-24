@@ -1,0 +1,39 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+
+BUILD_DIR     = build
+CLI_BUILD_DIR = build-cli
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	mkdir -p $(BUILD_DIR)
+	cd $(BUILD_DIR) && qmake6 ../qtmonitor.pro
+	mkdir -p $(CLI_BUILD_DIR)
+	cd $(CLI_BUILD_DIR) && qmake6 ../mon-cli.pro
+
+override_dh_auto_build:
+	cd $(BUILD_DIR) && make -j$(nproc)
+	cd $(CLI_BUILD_DIR) && make -j$(nproc)
+
+override_dh_auto_install:
+	mkdir -p debian/qtmonitor/usr/bin
+	cp $(BUILD_DIR)/qtmonitor debian/qtmonitor/usr/bin/qtmonitor
+	chmod 755 debian/qtmonitor/usr/bin/qtmonitor
+	mkdir -p debian/mon-cli/usr/bin
+	cp $(CLI_BUILD_DIR)/mon-cli debian/mon-cli/usr/bin/mon-cli
+	chmod 755 debian/mon-cli/usr/bin/mon-cli
+
+override_dh_install:
+	dh_install
+	# dh_install keeps the basename, so rename the size-suffixed icons to the
+	# canonical qtmonitor.png inside each hicolor size directory.
+	for s in 16 24 32 48 64 128 256; do \
+		mv debian/qtmonitor/usr/share/icons/hicolor/$${s}x$${s}/apps/qtmonitor_$${s}.png \
+		   debian/qtmonitor/usr/share/icons/hicolor/$${s}x$${s}/apps/qtmonitor.png; \
+	done
+
+override_dh_auto_clean:
+	-rm -rf $(BUILD_DIR) $(CLI_BUILD_DIR)
+	-make clean

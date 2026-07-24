@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=QtMonitor
+GenericName=Hardware Temperature Monitor
+Comment=Monitor hardware temperature sensors in real time
+Exec=qtmonitor
+Icon=qtmonitor
+Terminal=false
+Categories=Utility;System;Monitor;
+StartupNotify=true
+StartupWMClass=qtmonitor

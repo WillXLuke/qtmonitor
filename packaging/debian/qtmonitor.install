@@ -1,0 +1,9 @@
+scripts/cli_demo_remote_sync.py usr/share/doc/qtmonitor/examples
+packaging/debian/qtmonitor.desktop usr/share/applications
+icons/qtmonitor_16.png usr/share/icons/hicolor/16x16/apps
+icons/qtmonitor_24.png usr/share/icons/hicolor/24x24/apps
+icons/qtmonitor_32.png usr/share/icons/hicolor/32x32/apps
+icons/qtmonitor_48.png usr/share/icons/hicolor/48x48/apps
+icons/qtmonitor_64.png usr/share/icons/hicolor/64x64/apps
+icons/qtmonitor_128.png usr/share/icons/hicolor/128x128/apps
+icons/qtmonitor_256.png usr/share/icons/hicolor/256x256/apps

@@ -1,0 +1,43 @@
+# QtMonitor build / temp artifacts
+build/
+build-arm64/
+build-cli/
+build-cli-arm64/
+Makefile
+.qmake.stash
+*.o
+moc_*.cpp
+moc_*.h
+qrc_*.cpp
+qtmonitor
+mon-cli
+
+# Python artifacts
+__pycache__/
+*.pyc
+*.pyo
+venv/
+
+# Test / screenshot remnants
+screenshot_*.png
+*_test
+*_test.cpp
+screenshot_*.cpp
+tr_test*
+mkicon.cpp
+
+# Debian packaging generated files
+.packaging/debian/files
+.packaging/debian/.debhelper
+packaging/debian/files
+packaging/debian/*.debhelper.log
+packaging/debian/*.substvars
+packaging/debian/*.install~*.debhelper
+packaging/debian/qtmonitor/
+packaging/debian/mon-cli/
+packaging/debian/.debhelper/
+packaging/debian/debhelper-build-stamp
+
+# Generated packages (keep source, regenerate packages)
+output/
+dist/

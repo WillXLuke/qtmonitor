@@ -1,0 +1,43 @@
+qtmonitor (0.0.3-1) unstable; urgency=medium
+
+  * Port the application from Qt 5 to Qt 6 (6.10).
+    - qtmonitor.pro now links openglwidgets instead of opengl.
+    - ChartWidget resolves GL entry points through QOpenGLContext and
+      handles high-DPI viewports via devicePixelRatioF().
+    - Mouse/context-menu handlers use the Qt 6 event APIs.
+    - Debian packaging: Build-Depends on qt6-base-dev; arm64 cross-build
+      via aarch64-linux-gnu-qmake6.
+  * Fix duplicate resampling / periodic whole-curve jumps on 30-minute
+    and longer display ranges: the aggregation grid is now sized from the
+    selected time window (not the auto-zoomed visible span) and the
+    downsample cache key tracks the visible window at 1-second granularity.
+  * About dialog reads the version from QApplication::applicationVersion().
+
+ -- QtMonitor Team <dev@qtmonitor.local>  Fri, 24 Jul 2026 14:40:00 +0800
+
+qtmonitor (0.0.2-1) unstable; urgency=medium
+
+  * Add mon-cli: headless CLI companion binary.
+    - New subcommands: sensors (text/JSON), watch (ANSI TUI),
+      collect (HTTP ingest server), sync (push readings to a peer).
+    - Built from mon-cli.pro with Qt Core + Network only (no Qt Gui/Widgets),
+      so it runs on headless servers.
+  * New binary package mon-cli built from the same source.
+
+ -- QtMonitor Team <dev@qtmonitor.local>  Tue, 21 Jul 2026 10:00:00 +0800
+
+qtmonitor (0.0.1-1) unstable; urgency=medium
+
+  * Fix Ctrl+wheel zoom boundary issues.
+  * Default startup update interval is 50 ms.
+  * Remove Selected Sensor dropdown from the control bar.
+  * Ensure curve, sensor-list, and table colors match at startup.
+  * Simplify About dialog; add author WiLuke.
+
+ -- QtMonitor Team <dev@qtmonitor.local>  Wed, 16 Jul 2026 14:45:00 +0800
+
+qtmonitor (1.0.0-1) unstable; urgency=medium
+
+  * Initial release.
+
+ -- QtMonitor Team <dev@qtmonitor.local>  Tue, 15 Jul 2026 17:30:00 +0800

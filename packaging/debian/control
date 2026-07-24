@@ -1,0 +1,27 @@
+Source: qtmonitor
+Section: utils
+Priority: optional
+Maintainer: QtMonitor Team <dev@qtmonitor.local>
+Build-Depends: debhelper (>= 12), qt6-base-dev, qt6-base-dev-tools, libsensors-dev
+Standards-Version: 4.5.0
+
+Package: qtmonitor
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Hardware temperature monitoring with Qt6 and lm-sensors
+ QtMonitor is a desktop application that reads hardware temperature sensors
+ via lm-sensors and displays real-time charts, statistics, alarms, and
+ logging. It supports dark/light themes, sensor selection, curve coloring,
+ remote sync, and offline operation.
+
+Package: mon-cli
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Headless CLI temperature monitor (companion to qtmonitor)
+ mon-cli is a Qt Core + Network-only command-line companion to qtmonitor.
+ It reads hardware temperature sensors via lm-sensors and offers:
+  - one-shot sensor dumps (text or JSON)
+  - a live ANSI-redraw table (simple TUI)
+  - a remote-collection HTTP server (receives pushed readings)
+  - a remote-sync client (pushes local readings to a peer)
+ Suitable for headless servers without an X/Wayland stack.

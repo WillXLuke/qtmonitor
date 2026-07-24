@@ -1,0 +1,14 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file alias="icon/appicon.svg">../icons/appicon.svg</file>
+        <file alias="icon/appicon_16.png">../icons/appicon_16.png</file>
+        <file alias="icon/appicon_24.png">../icons/appicon_24.png</file>
+        <file alias="icon/appicon_32.png">../icons/appicon_32.png</file>
+        <file alias="icon/appicon_48.png">../icons/appicon_48.png</file>
+        <file alias="icon/appicon_64.png">../icons/appicon_64.png</file>
+        <file alias="icon/appicon_128.png">../icons/appicon_128.png</file>
+        <file alias="icon/appicon_256.png">../icons/appicon_256.png</file>
+        <file>styles.qss</file>
+    </qresource>
+</RCC>
