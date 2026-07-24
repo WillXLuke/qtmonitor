@@ -1,6 +1,6 @@
 # QtMonitor + mon-cli
 
-<img width="1520" height="793" alt="image" src="https://github.com/user-attachments/assets/fec3d8a7-5787-4f0f-a822-ef1b6e14833a" />
+<img width="1554" height="820" alt="image" src="https://github.com/user-attachments/assets/8e2f817c-aff1-4e50-9960-cdace0be5977" />
 
 
 A real-time hardware temperature monitor built with **Qt 6 + C++ + lm-sensors**, packaged as `.deb` for both **amd64** and **arm64**.
